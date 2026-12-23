@@ -12,8 +12,11 @@ dns:
   respect-rules: true
   nameserver:
     - https://1.1.1.1/dns-query
-    - https://104.16.249.249/dns-query
-    -  https://104.16.248.249/dns-query
+    - https://1.0.0.1/dns-query
+    - https://8.8.8.8/dns-query
+    - https://8.8.4.4/dns-query
+    - https://9.9.9.10/dns-query
+    - https://149.112.112.10/dns-query
     # или явно через группу:
     # - https://1.1.1.1/dns-query#PROXY
 
