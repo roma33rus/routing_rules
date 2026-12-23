@@ -1,0 +1,114 @@
+dns:
+  enable: true
+  enhanced-mode: redir-host
+  ipv6: false
+
+  # bootstrap: только IP, без домена
+  default-nameserver:
+    - 1.1.1.1
+    - 8.8.8.8
+
+  # DNS для сайтов — через прокси (узел x-ui)
+  respect-rules: true
+  nameserver:
+    - https://1.1.1.1/dns-query
+    - https://104.16.249.249/dns-query
+    -  https://104.16.248.249/dns-query
+    # или явно через группу:
+    # - https://1.1.1.1/dns-query#PROXY
+
+  # домен самого узла x-ui — БЕЗ прокси (иначе петля)
+  proxy-server-nameserver:
+    - https://1.1.1.1/dns-query
+
+  # direct (если есть) — мимо туннеля
+  direct-nameserver:
+    - system
+
+  fake-ip-filter:
+    - '+.lan'
+    - '+.local'
+
+proxy-groups:
+  - name: PROXY
+    type: select
+    include-all: true
+    exclude-filter: "(?i)(DIRECT|REJECT|expire)"
+  - name: proxies
+    type: load-balance
+    url: https://www.gstatic.com/generate_204
+    interval: 30
+    lazy: true
+    strategy: consistent-hashing
+    include-all: true
+    exclude-filter: "(?i)(DIRECT|REJECT|expire)"
+
+  - name: SELECT
+    type: select
+    proxies:
+      - proxies
+      - PROXY
+      - DIRECT
+
+rules:
+  # --- PROXY ---
+  - DOMAIN,sub.ardesmaster.ru,proxies
+  - DOMAIN,ru-panel.duckdns.org,proxies
+  - DOMAIN,zbx-ai.duckdns.org,proxies
+  - IP-CIDR,1.1.1.1/32,proxies,no-resolve
+  - IP-CIDR,8.8.8.8/32,proxies,no-resolve
+
+  # --- DIRECT sites ---
+  - GEOSITE,private,DIRECT
+  - GEOSITE,category-ru,DIRECT
+  - GEOSITE,category-gov-ru,DIRECT
+  - GEOSITE,yandex,DIRECT
+  - GEOSITE,mailru,DIRECT
+  - GEOSITE,vk,DIRECT
+  - DOMAIN-SUFFIX,ru,DIRECT
+  - DOMAIN-SUFFIX,xn--p1ai,DIRECT
+  - DOMAIN-SUFFIX,su,DIRECT
+  - DOMAIN-SUFFIX,gosuslugi.ru,DIRECT
+  - DOMAIN-SUFFIX,vk.com,DIRECT
+  - DOMAIN-REGEX,.*\.vk\.com,DIRECT
+  - DOMAIN-SUFFIX,vk.ru,DIRECT
+  - DOMAIN-REGEX,.*\.vk\.ru,DIRECT
+  - DOMAIN-SUFFIX,mts-link.ru,DIRECT
+  - DOMAIN-REGEX,.*\.mts-link\.ru,DIRECT
+  - DOMAIN-SUFFIX,wb.ru,DIRECT
+  - DOMAIN-REGEX,.*\.wb\.ru,DIRECT
+  - DOMAIN-SUFFIX,wildberries.ru,DIRECT
+  - DOMAIN-REGEX,.*\.wildberries\.ru,DIRECT
+  - DOMAIN-SUFFIX,pool.ntp.org,DIRECT
+  - DOMAIN-REGEX,.*\.ntp\.org,DIRECT
+  - GEOSITE,category-ntp,DIRECT
+  - DOMAIN-REGEX,.*\.transitcard\.ru,DIRECT
+  - DOMAIN-SUFFIX,transitcard.ru,DIRECT
+  - DOMAIN-SUFFIX,ya.ru,DIRECT
+  - DOMAIN,zbx-n2-ai.duckdns.org,DIRECT
+  - DOMAIN,zbx-ai-est.ignorelist.com,proxies
+  - DOMAIN,zbx-ai-fin.ignorelist.com,proxies
+  - GEOSITE,apple,DIRECT
+  - GEOSITE,icloud,DIRECT
+
+  # --- DIRECT IP ---
+  - IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
+  - IP-CIDR,100.64.0.0/10,DIRECT,no-resolve
+  - IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
+  - IP-CIDR,169.254.0.0/16,DIRECT,no-resolve
+  - IP-CIDR,224.0.0.0/4,DIRECT,no-resolve
+  - IP-CIDR,255.255.255.255/32,DIRECT,no-resolve
+  - GEOIP,RU,DIRECT,no-resolve
+  - GEOIP,PRIVATE,DIRECT,no-resolve
+  - IP-CIDR,93.186.0.0/16,DIRECT,no-resolve
+  - IP-CIDR,87.240.0.0/16,DIRECT,no-resolve
+  - IP-CIDR,46.8.113.173/32,DIRECT,no-resolve
+  - IP-CIDR,77.88.8.0/24,DIRECT,no-resolve
+  - IP-CIDR,5.101.0.0/16,DIRECT,no-resolve
+  - IP-CIDR,81.9.0.0/16,DIRECT,no-resolve
+  - IP-CIDR,95.142.0.0/16,DIRECT,no-resolve
+  - IP-CIDR,213.248.0.0/16,DIRECT,no-resolve
+  - IP-CIDR,78.153.149.135/32,DIRECT,no-resolve
+  - IP-CIDR,91.240.172.5/32,DIRECT,no-resolve
+
+  - MATCH,proxies
