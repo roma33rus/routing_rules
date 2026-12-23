@@ -33,7 +33,7 @@
     "1.1.1.1",
     "8.8.8.8"
   ],
-  "Name": "RU - direct",
+  "Name": "Happ rules",
   "LastUpdated": 1798032792,
   "RouteOrder": "direct-block-proxy",
   "RemoteDNSDomain": "https://cloudflare-dns.com/dns-query",
