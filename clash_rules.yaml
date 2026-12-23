@@ -23,6 +23,7 @@ dns:
   # домен самого узла x-ui — БЕЗ прокси (иначе петля)
   proxy-server-nameserver:
     - https://1.1.1.1/dns-query
+    - https://8.8.8.8/dns-query
 
   # direct (если есть) — мимо туннеля
   direct-nameserver:
