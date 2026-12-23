@@ -51,10 +51,11 @@ proxy-groups:
       - DIRECT
 
 rules:
-  # --- PROXY ---
+  # --- PROXY DOMAIN ---
   - DOMAIN,sub.ardesmaster.ru,proxies
   - DOMAIN,ru-panel.duckdns.org,proxies
   - DOMAIN,zbx-ai.duckdns.org,proxies
+  # --- PROXY IP ---
   - IP-CIDR,1.1.1.1/32,proxies,no-resolve
   - IP-CIDR,8.8.8.8/32,proxies,no-resolve
   - IP-CIDR,9.9.9.9/32,proxies,no-resolve
