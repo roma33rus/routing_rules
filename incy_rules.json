@@ -53,7 +53,7 @@
     "geosite:ICLOUD"
   ],
   "DnsHosts": {},
-  "DomainStrategy": "IPIfNonMatch",
+  "DomainStrategy": "IPOnDemand",
   "DomesticDNSDomain": "https://dns.google/dns-query",
   "DomesticDNSIP": "",
   "DomesticDNSType": "DoH",
