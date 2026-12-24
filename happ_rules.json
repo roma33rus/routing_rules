@@ -1,6 +1,6 @@
 {
   "DomesticDNSIp": "8.8.8.8",
-  "DomainStrategy": "IPIfNonMatch",
+  "DomainStrategy": "IPOnDemand",
   "DomesticDNSDomain": "https://dns.google/dns-query",
   "ProxySites": [],
   "DirectSites": [
