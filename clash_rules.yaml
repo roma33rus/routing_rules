@@ -28,6 +28,7 @@ dns:
     - "+.pool.ntp.org"
     - "+.stun.*.*"
     - "+.stun.*.*.*"
+    - "+.transitcard.ru"
 
   # bootstrap: только IP, без домена
   default-nameserver:
