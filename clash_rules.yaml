@@ -1,7 +1,34 @@
+profile:
+  store-fake-ip: true
+
+tun:
+  enable: true
+  dns-hijack:
+    - any:53
+    - tcp://any:53
+
 dns:
   enable: true
-  enhanced-mode: redir-host
   ipv6: false
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  fake-ip-filter-mode: blacklist
+  fake-ip-ttl: 1
+  fake-ip-filter:
+    - "*"
+    - "+.lan"
+    - "+.local"
+    - "+.arpa"
+    - "geosite:private"
+    - "geosite:connectivity-check"
+    - "+.msftconnecttest.com"
+    - "+.msftncsi.com"
+    - "time.windows.com"
+    - "time.apple.com"
+    - "+.pool.ntp.org"
+    - "+.stun.*.*"
+    - "+.stun.*.*.*"
+    - "+.transitcard.ru"
 
   # bootstrap: только IP, без домена
   default-nameserver:
@@ -27,11 +54,8 @@ dns:
 
   # direct (если есть) — мимо туннеля
   direct-nameserver:
-    - system
-
-  fake-ip-filter:
-    - '+.lan'
-    - '+.local'
+    - 1.1.1.1
+    - 8.8.8.8
 
 proxy-groups:
   - name: PROXY
