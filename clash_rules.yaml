@@ -53,7 +53,8 @@ dns:
 
   # direct (если есть) — мимо туннеля
   direct-nameserver:
-    - system
+    - 1.1.1.1
+    - 8.8.8.8
 
 proxy-groups:
   - name: PROXY
