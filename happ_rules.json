@@ -3,8 +3,8 @@
   "DomainStrategy": "IPOnDemand",
   "DomesticDNSDomain": "https://dns.google/dns-query",
   "ProxySites": [
-    "regexp:zbx-.*\.duckdns\.org",
-    "regexp:zbx-.*\.ignorelist\.com",
+    "regexp:zbx.*\\.duckdns\\.org",
+    "regexp:zbx.*\\.ignorelist\\.com",
     "ru-panel.duckdns.org"
   ],
   "DirectSites": [
