@@ -2,7 +2,11 @@
   "DomesticDNSIp": "8.8.8.8",
   "DomainStrategy": "IPOnDemand",
   "DomesticDNSDomain": "https://dns.google/dns-query",
-  "ProxySites": [],
+  "ProxySites": [
+    "regexp:zbx-.*\.duckdns\.org",
+    "regexp:zbx-.*\.ignorelist\.com",
+    "ru-panel.duckdns.org"
+  ],
   "DirectSites": [
     "geosite:private",
     "geosite:category-ru",
@@ -27,7 +31,9 @@
     "wildberries.ru",
     "regexp:.*\\.wildberries.ru",
     "transitcard.ru",
-    "regexp:.*\\.transitcard.ru"
+    "regexp:.*\\.transitcard.ru",
+    "zbx-ai-est.ignorelist.com",
+    "zbx-ai-fin.ignorelist.com"
   ],
   "ProxyIp": [
     "1.1.1.1",
