@@ -82,7 +82,7 @@
   "RemoteDNSDomain": "https://cloudflare-dns.com/dns-query",
   "RemoteDNSIP": "",
   "RemoteDNSType": "DoH",
-  "RouteOrder": "proxy-direct-block",
+  "RouteOrder": "direct-proxy-block",
   "UseChunkFiles": "true",
   "domesticDnsAddresses": {
     "DoH": "https://dns.google/dns-query",
