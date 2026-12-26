@@ -63,7 +63,7 @@
   "GeositeHash": "74b9bfa22098c8a248e20870cf7f2a720d30e6fb778a93a9dfeb57ddd2b2c450",
   "Geositeurl": "https://github.com/Loyalsoldier/v2ray-rules-dat/releases/latest/download/geosite.dat",
   "GlobalProxy": "true",
-  "LastUpdated": "2026-12-23T12:00:00Z",
+  "LastUpdated": "2026-12-25T12:00:00Z",
   "Name": "Incy rules",
   "ProxyIp": [
     "1.1.1.1",
