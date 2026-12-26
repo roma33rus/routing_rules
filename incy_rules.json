@@ -74,8 +74,8 @@
   "ProxySites": [
     "sub.ardesmaster.ru",
     "ru-panel.duckdns.org",
-    "regexp:zbx-.*\\.duckdns\\.org",
-    "regexp:zbx-.*\\.ignorelist\\.com"
+    "regexp:zbx.*\\.duckdns\\.org",
+    "regexp:zbx.*\\.ignorelist\\.com"
   ],
   "RemoteDNSDomain": "https://cloudflare-dns.com/dns-query",
   "RemoteDNSIP": "",
