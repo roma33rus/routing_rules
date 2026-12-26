@@ -81,8 +81,8 @@ proxy-groups:
 rules:
   # --- PROXY DOMAIN ---
   - DOMAIN,ru-panel.duckdns.org,proxies
-  - DOMAIN-REGEXP,zbx-.*\.duckdns\.org,proxies
-  - DOMAIN-REGEXP,zbx-.*\.ignorelist\.com,proxies
+  - DOMAIN-REGEXP,zbx.*\.duckdns\.org,proxies
+  - DOMAIN-REGEXP,zbx.*\.ignorelist\.com,proxies
   # --- PROXY IP ---
   - IP-CIDR,1.1.1.1/32,proxies,no-resolve
   - IP-CIDR,8.8.8.8/32,proxies,no-resolve
