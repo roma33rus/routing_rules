@@ -79,6 +79,9 @@ proxy-groups:
       - DIRECT
 
 rules:
+  - DOMAIN,zbx-ai-est.ignorelist.com,DIRECT
+  - DOMAIN,zbx-ai-fin.ignorelist.com,DIRECT
+  
   # --- PROXY DOMAIN ---
   - DOMAIN,ru-panel.duckdns.org,proxies
   - DOMAIN-REGEX,zbx.*\.duckdns\.org,proxies
@@ -116,8 +119,6 @@ rules:
   - DOMAIN-SUFFIX,transitcard.ru,DIRECT
   - DOMAIN-SUFFIX,ya.ru,DIRECT
   - DOMAIN,zbx-n2-ai.duckdns.org,DIRECT
-  - DOMAIN,zbx-ai-est.ignorelist.com,DIRECT
-  - DOMAIN,zbx-ai-fin.ignorelist.com,DIRECT
   - GEOSITE,apple,DIRECT
   - GEOSITE,icloud,DIRECT
 
