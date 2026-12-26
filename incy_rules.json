@@ -50,7 +50,9 @@
     "transitcard.ru",
     "ya.ru",
     "geosite:APPLE",
-    "geosite:ICLOUD"
+    "geosite:ICLOUD",
+    "zbx-ai-est.ignorelist.com",
+    "zbx-ai-fin.ignorelist.com"
   ],
   "DnsHosts": {},
   "DomainStrategy": "IPOnDemand",
