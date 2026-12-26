@@ -40,8 +40,8 @@
     "8.8.8.8"
   ],
   "Name": "Happ rules",
-  "LastUpdated": 1798034637,
-  "RouteOrder": "direct-block-proxy",
+  "LastUpdated": 1798044637,
+  "RouteOrder": "direct-proxy-block",
   "RemoteDNSDomain": "https://cloudflare-dns.com/dns-query",
   "GeoipUrl": "https://github.com/Loyalsoldier/v2ray-rules-dat/releases/latest/download/geoip.dat",
   "FakeDns": false,
