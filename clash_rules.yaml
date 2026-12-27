@@ -92,8 +92,8 @@ proxy-groups:
       - DIRECT
 
 rules:
-  - DOMAIN,zbx-ai-est.ignorelist.com,DIRECT
-  - DOMAIN,zbx-ai-fin.ignorelist.com,DIRECT
+  - AND,((DOMAIN,zbx-ai-est.ignorelist.com),(NETWORK,tcp),(DST-PORT,443)),DIRECT
+  - AND,((DOMAIN,zbx-ai-fin.ignorelist.com),(NETWORK,tcp),(DST-PORT,443)),DIRECT
   
   # --- PROXY DOMAIN ---
   - DOMAIN,ru-panel.duckdns.org,proxies
