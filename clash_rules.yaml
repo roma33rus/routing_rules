@@ -136,6 +136,7 @@ rules:
   - DOMAIN-SUFFIX,ya.ru,DIRECT
   - DOMAIN,zbx-n2-ai.duckdns.org,DIRECT
   - GEOSITE,apple,DIRECT
+  - GEOSITE,google,DIRECT
   - GEOSITE,icloud,DIRECT
 
   # --- DIRECT IP ---
