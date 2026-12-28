@@ -26,7 +26,6 @@
     "regexp:.*\\.mts-link.ru",
     "geosite:apple",
     "geosite:icloud",
-    "geosite:google",
     "wb.ru",
     "regexp:.*\\.wb.ru",
     "wildberries.ru",
