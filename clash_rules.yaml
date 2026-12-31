@@ -1,8 +1,13 @@
 profile-update-interval: 1
 
-geodata-mode: true
-geo-auto-update: true
-geo-update-interval: 12
+rule-providers:
+  ru-whitelist:
+    type: http
+    behavior: ipcidr
+    format: mrs
+    url: "https://raw.githubusercontent.com/runetfreedom/russia-blocked-geoip/release/mrs/ru-whitelist.mrs"
+    path: ./ruleset/ru-whitelist.mrs
+    interval: 21600
 
 sniffer:
   enable: true
@@ -149,7 +154,7 @@ rules:
   - IP-CIDR,169.254.0.0/16,DIRECT,no-resolve
   - IP-CIDR,224.0.0.0/4,DIRECT,no-resolve
   - IP-CIDR,255.255.255.255/32,DIRECT,no-resolve
-  - GEOIP,ru-whitelist,DIRECT,no-resolve
+  - RULE-SET,ru-whitelist,DIRECT,no-resolve
   - GEOIP,RU,DIRECT,no-resolve
   - GEOIP,PRIVATE,DIRECT,no-resolve
   - IP-CIDR,93.186.0.0/16,DIRECT,no-resolve
