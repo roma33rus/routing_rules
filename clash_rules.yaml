@@ -104,6 +104,8 @@ proxy-groups:
       - DIRECT
 
 rules:
+  - RULE-SET,ru-whitelist,DIRECT,no-resolve
+
   - AND,((DOMAIN,zbx-ai-est.ignorelist.com),(NETWORK,tcp),(DST-PORT,443)),DIRECT
   - AND,((DOMAIN,zbx-ai-fin.ignorelist.com),(NETWORK,tcp),(DST-PORT,443)),DIRECT
   
@@ -155,7 +157,6 @@ rules:
   - IP-CIDR,169.254.0.0/16,DIRECT,no-resolve
   - IP-CIDR,224.0.0.0/4,DIRECT,no-resolve
   - IP-CIDR,255.255.255.255/32,DIRECT,no-resolve
-  - RULE-SET,ru-whitelist,DIRECT,no-resolve
   - GEOIP,RU,DIRECT,no-resolve
   - GEOIP,PRIVATE,DIRECT,no-resolve
   - IP-CIDR,93.186.0.0/16,DIRECT,no-resolve
