@@ -5,7 +5,7 @@ geo-auto-update: true
 geo-update-interval: 12
 
 geox-url:
-  geoip: "https://github.com/runetfreedom/russia-v2ray-rules-dat/releases/latest/download/geoip.dat"
+  geoip_RU: "https://github.com/runetfreedom/russia-v2ray-rules-dat/releases/latest/download/geoip.dat"
 
 sniffer:
   enable: true
