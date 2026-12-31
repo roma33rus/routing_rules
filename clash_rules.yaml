@@ -5,7 +5,7 @@ geo-auto-update: true
 geo-update-interval: 12
 
 geox-url:
-  geoip_RU: "https://github.com/runetfreedom/russia-v2ray-rules-dat/releases/latest/download/geoip.dat"
+  geoip: "https://github.com/runetfreedom/russia-v2ray-rules-dat/releases/latest/download/geoip.dat"
 
 sniffer:
   enable: true
@@ -152,6 +152,7 @@ rules:
   - IP-CIDR,169.254.0.0/16,DIRECT,no-resolve
   - IP-CIDR,224.0.0.0/4,DIRECT,no-resolve
   - IP-CIDR,255.255.255.255/32,DIRECT,no-resolve
+  - GEOIP,ru-whitelist,DIRECT,no-resolve
   - GEOIP,RU,DIRECT,no-resolve
   - GEOIP,PRIVATE,DIRECT,no-resolve
   - IP-CIDR,93.186.0.0/16,DIRECT,no-resolve
