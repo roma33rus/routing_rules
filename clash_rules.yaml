@@ -106,17 +106,19 @@ proxy-groups:
 rules:
   - RULE-SET,ru-whitelist,DIRECT,no-resolve
 
+  # --- исключения из прокси-масок ---
   - AND,((DOMAIN,zbx-ai-est.ignorelist.com),(NETWORK,tcp),(DST-PORT,443)),DIRECT
   - AND,((DOMAIN,zbx-ai-fin.ignorelist.com),(NETWORK,tcp),(DST-PORT,443)),DIRECT
-  
+
   # --- PROXY DOMAIN ---
-  - DOMAIN,ru-panel.duckdns.org,proxies
-  - DOMAIN-REGEX,zbx.*\.duckdns\.org,proxies
-  - DOMAIN-REGEX,zbx.*\.ignorelist\.com,proxies
-  # --- PROXY IP ---
-  - IP-CIDR,1.1.1.1/32,proxies,no-resolve
-  - IP-CIDR,8.8.8.8/32,proxies,no-resolve
-  - IP-CIDR,9.9.9.9/32,proxies,no-resolve
+  - DOMAIN,ru-panel.duckdns.org,SELECT
+  - DOMAIN-REGEX,zbx.*\.duckdns\.org,SELECT
+  - DOMAIN-REGEX,zbx.*\.ignorelist\.com,SELECT
+
+  # --- PROXY IP (DNS) ---
+  - IP-CIDR,1.1.1.1/32,SELECT,no-resolve
+  - IP-CIDR,8.8.8.8/32,SELECT,no-resolve
+  - IP-CIDR,9.9.9.9/32,SELECT,no-resolve
 
   # --- DIRECT sites ---
   - GEOSITE,private,DIRECT
@@ -125,40 +127,23 @@ rules:
   - GEOSITE,yandex,DIRECT
   - GEOSITE,mailru,DIRECT
   - GEOSITE,vk,DIRECT
+  - GEOSITE,category-ntp,DIRECT
+  - GEOSITE,apple,DIRECT
+  - GEOSITE,icloud,DIRECT
   - DOMAIN-SUFFIX,ru,DIRECT
   - DOMAIN-SUFFIX,xn--p1ai,DIRECT
   - DOMAIN-SUFFIX,su,DIRECT
-  - DOMAIN-SUFFIX,gosuslugi.ru,DIRECT
   - DOMAIN-SUFFIX,vk.com,DIRECT
-  - DOMAIN-REGEX,.*\.vk\.com,DIRECT
-  - DOMAIN-SUFFIX,vk.ru,DIRECT
-  - DOMAIN-REGEX,.*\.vk\.ru,DIRECT
-  - DOMAIN-SUFFIX,mts-link.ru,DIRECT
-  - DOMAIN-REGEX,.*\.mts-link\.ru,DIRECT
-  - DOMAIN-SUFFIX,wb.ru,DIRECT
-  - DOMAIN-REGEX,.*\.wb\.ru,DIRECT
-  - DOMAIN-SUFFIX,wildberries.ru,DIRECT
-  - DOMAIN-REGEX,.*\.wildberries\.ru,DIRECT
-  - DOMAIN-SUFFIX,pool.ntp.org,DIRECT
-  - DOMAIN-REGEX,.*\.ntp\.org,DIRECT
-  - GEOSITE,category-ntp,DIRECT
-  - DOMAIN-REGEX,.*\.transitcard\.ru,DIRECT
-  - DOMAIN-SUFFIX,transitcard.ru,DIRECT
-  - DOMAIN-SUFFIX,ya.ru,DIRECT
+  - DOMAIN-SUFFIX,ntp.org,DIRECT
   - DOMAIN-SUFFIX,habr.com,DIRECT
   - DOMAIN-SUFFIX,lfstrm.tv,DIRECT
-  - GEOSITE,apple,DIRECT
-  - GEOSITE,icloud,DIRECT
 
   # --- DIRECT IP ---
-  - IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
+  - GEOIP,PRIVATE,DIRECT,no-resolve
   - IP-CIDR,100.64.0.0/10,DIRECT,no-resolve
-  - IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
-  - IP-CIDR,169.254.0.0/16,DIRECT,no-resolve
   - IP-CIDR,224.0.0.0/4,DIRECT,no-resolve
   - IP-CIDR,255.255.255.255/32,DIRECT,no-resolve
   - GEOIP,RU,DIRECT,no-resolve
-  - GEOIP,PRIVATE,DIRECT,no-resolve
   - IP-CIDR,93.186.0.0/16,DIRECT,no-resolve
   - IP-CIDR,87.240.0.0/16,DIRECT,no-resolve
   - IP-CIDR,46.8.113.173/32,DIRECT,no-resolve
@@ -170,4 +155,4 @@ rules:
   - IP-CIDR,78.153.149.135/32,DIRECT,no-resolve
   - IP-CIDR,91.240.172.5/32,DIRECT,no-resolve
 
-  - MATCH,proxies
+  - MATCH,SELECT
