@@ -146,6 +146,7 @@ rules:
   - DOMAIN-SUFFIX,transitcard.ru,DIRECT
   - DOMAIN-SUFFIX,ya.ru,DIRECT
   - DOMAIN-SUFFIX,habr.com,DIRECT
+  - DOMAIN-SUFFIX,lfstrm.tv,DIRECT
   - DOMAIN,zbx-n2-ai.duckdns.org,DIRECT
   - GEOSITE,apple,DIRECT
   - GEOSITE,icloud,DIRECT
