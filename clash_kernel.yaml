@@ -1,0 +1,14 @@
+unified-delay: true
+tcp-concurrent: true
+find-process-mode: off
+ipv6: false
+
+profile:
+  store-fake-ip: true
+  store-selected: true
+
+tun:
+  enable: true
+  dns-hijack:
+    - any:53
+    - tcp://any:53
