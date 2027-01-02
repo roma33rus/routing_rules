@@ -1,9 +1,3 @@
-profile-update-interval: 1
-unified-delay: true          # более честный пинг (без учёта handshake)
-tcp-concurrent: true         # параллельное подключение ко всем IP домена, берётся самый быстрый
-find-process-mode: off
-ipv6: false
-
 rule-providers:
   ru-whitelist:
     type: http
@@ -33,16 +27,6 @@ sniffer:
       ports: [80, 8080-8880]
     QUIC:
       ports: [443, 8443]
-
-profile:
-  store-fake-ip: true
-  store-selected: true
-
-tun:
-  enable: true
-  dns-hijack:
-    - any:53
-    - tcp://any:53
 
 dns:
   enable: true
