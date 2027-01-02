@@ -2,6 +2,7 @@ profile-update-interval: 1
 unified-delay: true          # более честный пинг (без учёта handshake)
 tcp-concurrent: true         # параллельное подключение ко всем IP домена, берётся самый быстрый
 find-process-mode: off
+ipv6: false
 
 rule-providers:
   ru-whitelist:
